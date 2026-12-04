@@ -19,7 +19,12 @@ public class Quicksort<T> {
 	
 	public void qsort(T[] a, int lo, int hi) {
 		if (hi-lo <= 1) return;
-		int origlo = lo, orighi = hi;
+		int mid = partition(a, lo, hi);
+		qsort(a,lo,mid);
+		qsort(a,mid+1,hi);
+	}
+
+	private int partition(T[] a, int lo, int hi) {
 		T pivot = a[lo];
 		int hole = lo;
 		++lo;
@@ -48,7 +53,6 @@ public class Quicksort<T> {
 			++lo;
 		}
 		a[hole] = pivot;
-		qsort(a,origlo,hole);
-		qsort(a,hole+1,orighi);
+		return hole;
 	}
 }
