@@ -74,12 +74,12 @@ public class TestQuicksortEfficiency extends TestCase {
 		q.sort(coll);
 	}
 
-	public void test10() {
+	public void testA() {
 		addRandom(1<<20);
 		q.sort(coll);
 	}
 	
-	public void test99() {
+	public void testZ() {
 		for (int i=0; i < 10000; ++i) {
 			coll.add(i);
 		}
